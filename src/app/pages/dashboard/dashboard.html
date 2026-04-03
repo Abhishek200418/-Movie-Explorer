@@ -1,0 +1,56 @@
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">🎬 Movie Dashboard</h2>
+
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search movie..."
+        [(ngModel)]="search"
+        (input)="serachMovies()"
+      />
+    </div>
+  </div>
+
+  <div class="row">
+
+    <div class="col-md-4 mb-4" *ngFor="let movie of filteredMovies">
+
+      <div class="card h-100 shadow-sm">
+
+        <img
+          [src]="'assets/posters/' + movie.poster"
+          class="card-img-top"
+          alt="{{movie.title}}"
+        />
+
+        <div class="card-body">
+
+          <h5 class="card-title">{{movie.title}}</h5>
+
+          <p class="card-text">
+            <strong>Genre:</strong> {{movie.genre}}
+          </p>
+
+          <p class="card-text">
+            <strong>Rating:</strong>
+            <span class="badge bg-warning text-dark">
+              ⭐ {{movie.rating}}
+            </span>
+          </p>
+
+          <p class="card-text text-muted">
+            {{movie.description}}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

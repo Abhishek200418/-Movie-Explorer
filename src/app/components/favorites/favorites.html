@@ -1,0 +1,49 @@
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">⭐ Favorite Movies</h2>
+
+  <div class="row">
+
+    <div class="col-md-4 mb-4" *ngFor="let movie of favorites">
+
+      <div class="card shadow-sm h-100">
+
+        <img
+          [src]="'assets/posters/' + movie.poster"
+          class="card-img-top"
+          alt="{{movie.title}}"
+        />
+
+        <div class="card-body">
+
+          <h5 class="card-title">{{movie.title}}</h5>
+
+          <p class="card-text">
+            <strong>Year:</strong> {{movie.year}}
+          </p>
+
+          <div class="d-flex justify-content-between">
+
+            <button
+              class="btn btn-primary btn-sm"
+              (click)="Viewdetails(movie.id!)">
+              View Details
+            </button>
+
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="deleteFav(movie.id!)">
+              Remove
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

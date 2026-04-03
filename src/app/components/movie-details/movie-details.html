@@ -1,0 +1,54 @@
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">🎬 Movie Details</h2>
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-6" *ngFor="let mov of Moviedetails">
+
+      <div class="card shadow">
+
+        <img
+          [src]="'assets/posters/' + mov.poster"
+          class="card-img-top"
+          alt="{{mov.title}}"
+        />
+
+        <div class="card-body">
+
+          <h4 class="card-title text-center mb-3">
+            {{mov.title}}
+          </h4>
+
+          <p class="card-text">
+            <strong>Genre:</strong> {{mov.genre}}
+          </p>
+
+          <p class="card-text">
+            <strong>Year:</strong> {{mov.year}}
+          </p>
+
+          <p class="card-text">
+            <strong>Rating:</strong>
+            <span class="badge bg-warning text-dark">
+              ⭐ {{mov.rating}}
+            </span>
+          </p>
+
+          <p class="card-text">
+            <strong>Description:</strong>
+          </p>
+
+          <p class="text-muted">
+            {{mov.description}}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
